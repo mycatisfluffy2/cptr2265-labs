@@ -124,6 +124,30 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
           # New stuff could break this and onward might be bad
+  
+  # JOB 4: CHECKSTYLE STATIC ANALYSIS - LAB 14
+  checkstyle:
+    name: Checkstyle Static Analysis
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Run Checkstyle
+        run: |
+          curl -fL -o checkstyle.jar \
+            https://github.com/checkstyle/checkstyle/releases/download/checkstyle-10.21.0/checkstyle-10.21.0-all.jar
+
+          java -jar checkstyle.jar \
+            -c lab14/config/checkstyle/checkstyle.xml \
+            lab14/legacy/*.java
 
   # JOB 4: DEPLOY TO GITHUB CONTAINER REGISTRY
   deploy:
