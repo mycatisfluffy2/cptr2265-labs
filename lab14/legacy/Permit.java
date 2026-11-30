@@ -1,7 +1,9 @@
 // Permit.java
+
 import java.util.ArrayList;
 
 public class Permit {
+
     public String first;
     public String last;
     public String sid;
@@ -18,7 +20,7 @@ public class Permit {
     public ArrayList<String> violations = new ArrayList<>();
 
     public Permit(String first, String last, String sid, String email, String plate, String state,
-                  String make, String model, String t, String lot, String start, int months) {
+            String make, String model, String t, String lot, String start, int months) {
         this.first = first;
         this.last = last;
         this.sid = sid;
@@ -31,5 +33,18 @@ public class Permit {
         this.lot = lot;
         this.start = start;
         this.months = months;
+    }
+
+    public String vehicleDesc() {
+        String s = plate.toUpperCase() + " (" + state.toUpperCase() + ") "
+                + make + " " + model;
+
+        if (violations.size() > 0) {
+            s = s + "  violations: " + String.join(",", violations);
+        }
+
+        s = s + "  owner: " + first + " " + last + " <" + email + ">";
+
+        return s;
     }
 }

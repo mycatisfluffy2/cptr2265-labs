@@ -19,7 +19,7 @@ public class Main {
             System.out.println(line);
         }
         System.out.println("-".repeat(105));
-        System.out.println(new Report().summary());
+        System.out.println(pm.summary());
         System.out.println();
         System.out.println("VEHICLES");
         for (String line : pm.vehicleReport()) {
