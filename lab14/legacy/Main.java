@@ -15,8 +15,8 @@ public class Main {
         System.out.println("MCTC PARKING SERVICES - PERMIT BILLING");
         System.out.println("=".repeat(105));
         System.out.println(
-                "Name               Type           Lot    Period"
-                + "                   Permit       Tax     Fines     Total");
+                "Name                Type           Lot    Period"
+                + "                    Permit       Tax     Fines     Total");
         System.out.println("-".repeat(105));
         for (String line : pm.doIt()) {
             System.out.println(line);
