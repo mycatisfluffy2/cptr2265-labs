@@ -1,0 +1,7 @@
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/lab16/converter"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
