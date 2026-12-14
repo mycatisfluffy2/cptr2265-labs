@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directories:
+      - "/lab10/lab09Copy/starter"
+      - "/lab11/lab10Copy/starter"
+      - "/lab16/ConvertHub"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
